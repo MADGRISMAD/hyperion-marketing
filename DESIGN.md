@@ -1,10 +1,14 @@
-# Diseño: «La letra»
+# Diseño: el lugar donde se trabaja
 
-La tipografía es la imagen. Dos líneas gigantes («A la / medida.») se separan con el scroll y el software de en medio llena la ventana. Todo vive en `src/app/globals.css`.
+La fotografía manda. El rosa es la mirada de Hyperion; el color real es el mundo del cliente. Todo vive en `src/app/globals.css`.
 
-- **Color:** blanco, rosa `#ff3d7f`, tinta `#141414` y rosa claro `#ffd3e1`. El color ocupa secciones completas. El rosa sobre blanco es solo para letra grande; en texto pequeño se usa tinta o `#c40f52`. Sobre rosa siempre va tinta, nunca blanco.
-- **Letra:** Rethink Sans, una sola familia (400 a 800). Titulares a 800, muy grandes y apretados.
-- **Forma:** botones rectos con radio de 6 px. Sin tarjetas, sombras, íconos de relleno, letreros sobre los títulos ni secciones numeradas.
-- **Imágenes:** pantallas reales de los productos. Nada de cifras, clientes ni testimonios inventados.
-- **Movimiento:** `Track` publica el avance del scroll en `--p` y el CSS hace el resto. En celular y con movimiento reducido no se fija nada: la fila de proyectos se desliza con el dedo.
-- **Acción principal:** «Pedir cotización», siempre en la barra. Marco común: `components/site/Shell.jsx`.
+- **Portada:** operación industrial teñida de rosa. El cursor recorta una ventana con el color real; sin cursor, la ventana se pasea sola. No se enseña ningún producto ahí: el mensaje es para empresas medianas.
+- **Sistemas:** cada uno a pantalla completa en el lugar donde se usa (tienda, clínica, cocina, ciudad, barbería), con un índice fijo para saltar. Se cubren con `position: sticky`; `Escenas` solo marca el índice y cuida el teclado.
+- **Color:** rosa `#ff3d7f`, tinta `#141414`, blanco y rosa claro `#ffd3e1`. Sobre rosa va tinta. Para texto pequeño rosa sobre blanco, `#c40f52`.
+- **Fotos teñidas:** archivos `*-rosa.webp`, escala de grises multiplicada por el rosa. Encabezan los servicios.
+- **Letra:** Rethink Sans, 400 a 800, titulares muy grandes. **Botones:** radio de 6 px, sin sombra.
+- **No:** cifras, clientes o testimonios inventados, íconos de relleno, letreros sobre los títulos, secciones numeradas ni tarjetas.
+
+## Fotos
+
+Uso libre (CC0): rawpixel (fundición, almacén, archivo, servidores) y StockSnap (Michael Browning, Alex Robert, Robin Vanden Berghe, Startup Stock Photos, Émile Perron). Tienda, clínica, Tijuana y secuoyas ya estaban en el sitio. Son ambientación, no clientes.

@@ -2,11 +2,26 @@ import Image from "next/image"
 import Link from "next/link"
 import Shell from "../components/site/Shell"
 import Track from "../components/site/Track"
+import Portada from "../components/site/Portada"
+import Escenas from "../components/site/Escenas"
 import ContactForm from "../components/site/ContactForm"
 import { productos } from "../lib/productos"
 import { ORG_ID, WHATSAPP, wa } from "../lib/site"
-import cobro from "../../public/productos/barbella-cobro.jpg"
-import tijuana from "../../public/fotos/arco.webp"
+import fundicion from "../../public/fotos/fundicion.webp"
+import fundicionRosa from "../../public/fotos/fundicion-rosa.webp"
+import tienda from "../../public/fotos/tienda.webp"
+import consultorio from "../../public/fotos/consultorio.webp"
+import cocina from "../../public/fotos/cocina.webp"
+import barberia from "../../public/fotos/barberia.webp"
+import tijuana from "../../public/fotos/tijuana.webp"
+import planRosa from "../../public/fotos/plan-rosa.webp"
+import secuoyaRosa from "../../public/fotos/secuoya-rosa.webp"
+import almacen from "../../public/fotos/almacen.webp"
+import archivo from "../../public/fotos/archivo.webp"
+import servidores from "../../public/fotos/servidores.webp"
+import codigo from "../../public/fotos/codigo.webp"
+import cafe from "../../public/fotos/cafe.webp"
+import pizarron from "../../public/fotos/pizarron.webp"
 
 // Cada producto con sitio propio, como aplicación de la organización (solo datos que ya muestra la página)
 const productsLd = {
@@ -33,32 +48,31 @@ const pasos = [
 ]
 
 const servicios = [
-  ["Sistemas a la medida", "ERP, CRM, portales, inventarios y paneles de control, diseñados alrededor de tus procesos.", "/servicios/sistemas-a-medida"],
-  ["Automatizaciones", "Que tus sistemas hablen entre ellos y hagan solos el trabajo repetitivo: reportes, integraciones y bots.", "#contacto", "automatizar"],
-  ["Puntos de venta", "Instalación y personalización para tiendas, restaurantes y comercios, con sistema propio en la nube.", "#contacto"],
-  ["Servicio técnico", "Mantenimiento de equipos, redes, instalación y soporte a los sistemas que ya tienes.", "#contacto"],
-  ["Desarrollo web", "Sitios rápidos que convierten visitas en clientes.", "/servicios/desarrollo-web"],
-  ["Marketing digital", "Estrategia, contenido y campañas.", "/servicios/marketing-digital"],
-  ["Consultoría IT", "Te ayudamos a decidir antes de invertir.", "/servicios/consultoria-it"],
+  ["Sistemas a la medida", "ERP, CRM, portales, inventarios y paneles de control, diseñados alrededor de tus procesos.", "/servicios/sistemas-a-medida", almacen],
+  ["Automatizaciones", "Que tus sistemas hablen entre ellos y hagan solos el trabajo repetitivo: reportes, integraciones y bots.", "#contacto", archivo, "automatizar"],
+  ["Puntos de venta", "Instalación y personalización para tiendas, restaurantes y comercios, con sistema propio en la nube.", "#contacto", tienda],
+  ["Servicio técnico", "Mantenimiento de equipos, redes, instalación y soporte a los sistemas que ya tienes.", "#contacto", servidores],
+  ["Desarrollo web", "Sitios rápidos que convierten visitas en clientes.", "/servicios/desarrollo-web", codigo],
+  ["Marketing digital", "Estrategia, contenido y campañas.", "/servicios/marketing-digital", cafe],
+  ["Consultoría IT", "Te ayudamos a decidir antes de invertir.", "/servicios/consultoria-it", pizarron],
 ]
 
-function Producto({ p }) {
-  return (
-    <li className="obra">
-      <div className="obra-foto">
-        <Image src={p.web[0]} alt={p.web[1]} placeholder="blur" sizes="(min-width: 900px) 62vw, 86vw" />
-        {p.phone && <Image src={p.phone[0]} alt={p.phone[1]} placeholder="blur" sizes="200px" className="obra-cel" />}
-      </div>
-      <h3>{p.name}</h3>
-      <div className="obra-pie">
-        <p>{p.text}</p>
-        {p.live ? (
-          <a href={p.live} target="_blank" rel="noopener noreferrer" className="bt bt-r">Abrir {p.name}</a>
-        ) : (
-          <a href={wa(`Hola Hyperion, me gustaría ver una demo de ${p.name}`)} target="_blank" rel="noopener noreferrer" className="bt bt-r bt-l" aria-label={`Pedir una demo de ${p.name} por WhatsApp`}>Pedir una demo</a>
-        )}
-      </div>
-    </li>
+const de = (name) => productos.find((p) => p.name === name)
+// Cada sistema dentro del lugar donde se usa
+const escenas = [
+  ["tienda", "Tienda", de("Mitiendita"), tienda],
+  ["clinica", "Clínica", de("Caresia"), consultorio],
+  ["cocina", "Cocina", de("Mirestaurante"), cocina],
+  ["ciudad", "Ciudad", de("Camión TJ"), tijuana],
+  ["barberia", "Barbería", de("Barbella"), barberia],
+]
+const otros = ["Faro", "BeHive", "Grids", "internships.gg"].map(de)
+
+function Abrir({ p, className }) {
+  return p.live ? (
+    <a href={p.live} target="_blank" rel="noopener noreferrer" className={className}>Abrir {p.name}</a>
+  ) : (
+    <a href={wa(`Hola Hyperion, me gustaría ver una demo de ${p.name}`)} target="_blank" rel="noopener noreferrer" className={className} aria-label={`Pedir una demo de ${p.name} por WhatsApp`}>Pedir una demo</a>
   )
 }
 
@@ -67,59 +81,73 @@ export default function Home() {
     <Shell>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productsLd) }} />
 
-      {/* La letra: las dos líneas se separan con el scroll y la pantalla de en medio crece hasta llenar la ventana */}
-      <Track pin id="inicio" className="portada">
-        <div className="portada-fija">
-          <h1 className="letra">
-            <span className="sr-only">Sistemas </span>
-            <span className="l1">A la</span> <span className="l2">medida.</span>
-          </h1>
-          <div className="portada-dice">
-            <p>Construimos el sistema que tu empresa necesita. Antes de contratarnos, entra y usa los que ya hicimos.</p>
-            <Link href="#contacto" className="bt bt-g">Pedir cotización</Link>
-          </div>
-          <div className="portada-foto">
-            <Image src={cobro} alt="Barbella, sistema de agenda y caja hecho por Hyperion, en su pantalla de cobro" priority quality={82} sizes="(min-width: 900px) 100vw, 92vw" />
+      <Portada id="inicio" className="portada sobre-foto">
+        <Image src={fundicionRosa} alt="" fill priority quality={80} sizes="100vw" />
+        <div className="ventana"><Image src={fundicion} alt="" fill quality={80} sizes="100vw" /></div>
+        <h1>Tu empresa <br />ya no cabe <br />en Excel.</h1>
+        <div className="portada-dice">
+          <p>Hacemos sistemas a la medida para empresas que crecieron: inventario, ventas, citas, reportes. Todo en un solo lugar y con tus reglas.</p>
+          <div className="acciones">
+            <Link href="#contacto" className="bt bt-g bt-r">Pedir cotización</Link>
+            <Link href="#productos" className="bt bt-g bt-r bt-l">Ver lo que hemos hecho</Link>
           </div>
         </div>
-      </Track>
+      </Portada>
 
-      <section id="proceso" className="proceso">
-        <h2>Tú conoces el proceso. Nosotros lo volvemos sistema.</h2>
-        <ol>{pasos.map(([t, d]) => <li key={t}><h3>{t}</h3><p>{d}</p></li>)}</ol>
+      <section id="productos" className="obras">
+        <div className="obras-inicio">
+          <h2>Entra y úsalos.</h2>
+          <p>Nueve sistemas diseñados y programados por el mismo equipo que haría el tuyo. Seis están en línea ahora mismo.</p>
+        </div>
+        <Escenas index={escenas.map(([id, label]) => [id, label])}>
+          {escenas.map(([id, , p, foto]) => (
+            <article key={id} id={id} className="escena">
+              <div className="escena-fija">
+                <Image src={foto} alt="" fill sizes="100vw" quality={72} className="escena-foto" />
+                <h3>{p.name}</h3>
+                <div className="escena-dice"><p>{p.text}</p><Abrir p={p} className="bt bt-g bt-r" /></div>
+                <div className={p.phone ? "escena-pantalla" : "escena-pantalla sin-cel"}>
+                  <Image src={p.web[0]} alt={p.web[1]} sizes="(min-width: 900px) 56vw, 90vw" />
+                  {p.phone && <Image src={p.phone[0]} alt={p.phone[1]} sizes="240px" className="cel" />}
+                </div>
+              </div>
+            </article>
+          ))}
+        </Escenas>
       </section>
 
-      <Track pin id="productos" className="obras">
-        <div className="obras-fija">
-          <div className="obras-fila" data-strip="">
-            <div className="obras-inicio">
-              <h2>Esto ya lo hicimos.</h2>
-              <p>Nueve productos propios, diseñados y programados por el mismo equipo que haría el tuyo. Seis están en línea: ábrelos.</p>
-            </div>
-            <ul>
-            {productos.map((p) => <Producto key={p.name} p={p} />)}
-            <li className="obras-fin">
-              <h3>Falta el tuyo.</h3>
-              <Link href="#contacto" className="bt bt-g bt-r">Pedir cotización</Link>
-            </li>
-            </ul>
-          </div>
-        </div>
-      </Track>
+      <section className="otros" aria-label="Más productos">
+        {otros.map((p) => (
+          <article key={p.name}>
+            <Image src={p.web[0]} alt={p.web[1]} placeholder="blur" sizes="(min-width: 900px) 58vw, 92vw" />
+            <h3>{p.name}</h3>
+            <p>{p.text}</p>
+            <Abrir p={p} className="enlace" />
+          </article>
+        ))}
+      </section>
 
       <section id="servicios" className="servicios">
         <h2>¿Qué te construimos?</h2>
         <ul>
-          {servicios.map(([t, d, href, id]) => (
-            <li key={t} id={id}><Link href={href}><h3>{t}</h3><p>{d}</p></Link></li>
+          {servicios.map(([t, d, href, foto, id]) => (
+            <li key={t} id={id}><Link href={href}><h3>{t}</h3><p>{d}</p><Image src={foto} alt="" sizes="(min-width: 900px) 44vw, 34vw" /></Link></li>
           ))}
         </ul>
       </section>
 
+      <section id="proceso" className="proceso">
+        <div className="proceso-foto"><Image src={planRosa} alt="Pizarrón con el plan de un proyecto por semanas: diseño, desarrollo y entregas" fill sizes="(min-width: 900px) 50vw, 100vw" /></div>
+        <div>
+          <h2>Tú conoces el proceso. Nosotros lo volvemos sistema.</h2>
+          <ol>{pasos.map(([t, d]) => <li key={t}><h3>{t}</h3><p>{d}</p></li>)}</ol>
+        </div>
+      </section>
+
       <Track id="estudio" className="estudio">
-        <h2 className="letra"><span className="l1">Desde</span> <span className="l2">Tijuana.</span></h2>
-        <div className="estudio-foto"><Image src={tijuana} alt="El Arco y el centro de Tijuana vistos desde el aire" placeholder="blur" sizes="(min-width: 900px) 56vw, 92vw" /></div>
-        <p>Somos un solo equipo de desarrollo y soporte, desde 2016, para empresas de todo México, en persona o a distancia. Nos llamamos como Hyperion, la secuoya más alta que se conoce: no creció de golpe, sino un anillo a la vez.</p>
+        <Image src={secuoyaRosa} alt="Troncos de secuoyas gigantes" fill sizes="100vw" quality={72} />
+        <h2>Desde 2016, <br />desde Tijuana.</h2>
+        <p>Somos un solo equipo de desarrollo y soporte para empresas de todo México, en persona o a distancia. Nos llamamos como Hyperion, la secuoya más alta que se conoce: no creció de golpe, sino un anillo a la vez.</p>
       </Track>
 
       <section id="contacto" className="contacto">

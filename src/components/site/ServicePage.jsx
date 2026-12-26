@@ -1,6 +1,18 @@
 import Link from "next/link"
+import Image from "next/image"
+import almacen from "../../../public/fotos/almacen-rosa.webp"
+import codigo from "../../../public/fotos/codigo-rosa.webp"
+import cafe from "../../../public/fotos/cafe-rosa.webp"
+import pizarron from "../../../public/fotos/pizarron-rosa.webp"
 import Shell from "./Shell"
 import { SITE, ORG_ID } from "../../lib/site"
+
+const fotos = {
+  "/servicios/sistemas-a-medida": almacen,
+  "/servicios/desarrollo-web": codigo,
+  "/servicios/marketing-digital": cafe,
+  "/servicios/consultoria-it": pizarron,
+}
 
 // Plantilla compartida de las páginas /servicios/*: mismo marco y letra que la portada.
 export default function ServicePage({ title, intro, heading, text, items, extras, ctaTitle, ctaText, ctaLabel, path, related }) {
@@ -21,10 +33,11 @@ export default function ServicePage({ title, intro, heading, text, items, extras
   return (
     <Shell>
       {ld && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />}
-      <header className="cabeza">
+      <header className="cabeza cabeza-foto sobre-foto">
+        <Image src={fotos[path]} alt="" fill priority sizes="100vw" />
         <h1>{title}</h1>
         <p>{intro}</p>
-        <Link href="/#contacto" className="bt bt-g">{ctaLabel}</Link>
+        <Link href="/#contacto" className="bt bt-g bt-r">{ctaLabel}</Link>
       </header>
       <section className="detalle">
         <div>

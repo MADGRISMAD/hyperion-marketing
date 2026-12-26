@@ -19,15 +19,22 @@ export default function Nav() {
   const menu = useRef(null)
   const [open, setOpen] = useState(false)
   const path = usePathname()
+  const [arriba, setArriba] = useState(true)
+  useEffect(() => {
+    const f = () => setArriba(scrollY < 24)
+    f()
+    addEventListener("scroll", f, { passive: true })
+    return () => removeEventListener("scroll", f)
+  }, [])
   const close = () => menu.current?.close()
   useEffect(() => close, [path])
   const items = links.map(([href, label]) => (
     <Link key={href} href={href} onClick={close} aria-current={path.startsWith(href) ? "page" : undefined}>{label}</Link>
   ))
   return (
-    <header className="nav">
+    <header className="nav" data-arriba={arriba || undefined}>
       <a href="#contenido" className="skip">Saltar al contenido</a>
-      <Link href="/" aria-label="Hyperion Software, inicio"><Logo /></Link>
+      <Link href="/" aria-label="Hyperion Software, inicio"><Logo /><Logo variant="reverse" /></Link>
       <nav aria-label="Principal">{items}</nav>
       <Link href="/#contacto" className="bt">Pedir cotización</Link>
       <button type="button" className="nav-menu" aria-expanded={open} onClick={() => { menu.current.showModal(); setOpen(true) }}>Menú</button>
