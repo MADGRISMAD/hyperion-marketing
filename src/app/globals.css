@@ -102,7 +102,7 @@ body:has(.sobre-foto) .nav[data-arriba] :focus-visible { outline-color: #fff; }
 .escena :focus-visible { outline-color: #fff; }
 .escena-pantalla { --a: min(55vw, 96svh); position: absolute; right: calc(var(--m) + 3vw); bottom: calc(var(--i) + 5svh); width: var(--a); transform: translateY(calc((1 - var(--p)) * 34svh)); }
 .escena-pantalla > img:first-child { width: 100%; height: calc(var(--a) * 0.6); object-fit: cover; object-position: 0 0; border-radius: 8px; box-shadow: 0 30px 70px #0009; }
-.escena-pantalla .cel { position: absolute; right: -3vw; bottom: -2.4svh; width: calc(var(--a) * 0.21); height: auto; aspect-ratio: 9/18.5; object-fit: cover; object-position: top; border: 5px solid var(--color-ink); border-radius: 24px; box-shadow: 0 24px 50px #0009; transform: translateY(calc((1 - var(--p)) * 26svh)); }
+.escena-pantalla .cel { position: absolute; right: -3vw; bottom: -2.4svh; width: calc(var(--a) * 0.21); height: auto; aspect-ratio: 9/18.5; object-fit: cover; object-position: 0 0; border: 5px solid var(--color-ink); border-radius: 24px; box-shadow: 0 24px 50px #0009; transform: translateY(calc((1 - var(--p)) * 26svh)); }
 .indice { position: sticky; bottom: 0; z-index: 3; display: grid; grid-template-columns: repeat(5, 1fr); height: var(--i); background: var(--color-ink); }
 .indice a { display: grid; place-items: center; font-weight: 650; transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out); }
 .indice a[aria-current] { background: var(--color-pink); color: var(--color-ink); }
@@ -114,6 +114,8 @@ body:has(.sobre-foto) .nav[data-arriba] :focus-visible { outline-color: #fff; }
 .otros article:nth-child(4n + 4) { order: 1; }
 .otros article { display: grid; align-content: start; justify-items: start; }
 .otros img { width: 100%; height: auto; aspect-ratio: 16/10; object-fit: cover; object-position: 0 0; border: 1px solid #14141426; border-radius: 8px; }
+.otros-pantalla { position: relative; width: 100%; }
+.otros .otros-pantalla .cel { position: absolute; right: -2.5%; bottom: -9%; width: 17%; aspect-ratio: 9/18.5; border: clamp(3px, .3vw, 5px) solid var(--color-ink); border-radius: clamp(12px, 1.5vw, 24px); box-shadow: 0 18px 40px #0007; }
 .otros h3 { margin-top: 24px; font-size: clamp(36px, 4.2vw, 76px); }
 .otros p { margin: 12px 0 14px; max-width: 30em; }
 

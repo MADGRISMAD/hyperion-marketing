@@ -119,7 +119,10 @@ export default function Home() {
       <section className="otros" aria-label="Más productos">
         {otros.map((p) => (
           <article key={p.name}>
-            <Image src={p.web[0]} alt={p.web[1]} placeholder="blur" sizes="(min-width: 900px) 58vw, 92vw" />
+            <div className="otros-pantalla">
+              <Image src={p.web[0]} alt={p.web[1]} placeholder="blur" sizes="(min-width: 900px) 58vw, 92vw" />
+              {p.phone && <Image src={p.phone[0]} alt={p.phone[1]} sizes="180px" className="cel" />}
+            </div>
             <h3>{p.name}</h3>
             <p>{p.text}</p>
             <Abrir p={p} className="enlace" />

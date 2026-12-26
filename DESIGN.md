@@ -4,6 +4,7 @@ La fotografía manda. El rosa es la mirada de Hyperion; el color real es el mund
 
 - **Portada:** operación industrial teñida de rosa. El cursor recorta una ventana con el color real; sin cursor, la ventana se pasea sola. No se enseña ningún producto ahí: el mensaje es para empresas medianas.
 - **Sistemas:** cada uno a pantalla completa en el lugar donde se usa (tienda, clínica, cocina, ciudad, barbería), con un índice fijo para saltar. Se cubren con `position: sticky`; `Escenas` solo marca el índice y cuida el teclado.
+- **Capturas:** la imagen principal de cada producto es siempre su landing; el celular enseña el sistema por dentro. Camión TJ no tiene landing: usa sus pantallas.
 - **Cotización:** las opciones contestan el título; al elegir una cambian la foto y el ejemplo. Los campos son líneas sobre rosa.
 - **Pie:** contacto en grande y «hyperion.» con las letras como ventanas a Tijuana.
 - **Color:** rosa `#ff3d7f`, tinta `#141414`, blanco y rosa claro `#ffd3e1`. Sobre rosa va tinta. Para texto pequeño rosa sobre blanco, `#c40f52`.
