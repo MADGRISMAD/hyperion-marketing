@@ -11,7 +11,7 @@ import fundicion from "../../public/fotos/fundicion.webp"
 import fundicionRosa from "../../public/fotos/fundicion-rosa.webp"
 import tienda from "../../public/fotos/tienda.webp"
 import consultorio from "../../public/fotos/consultorio.webp"
-import cocina from "../../public/fotos/cocina.webp"
+import arco from "../../public/fotos/arco.webp"
 import barberia from "../../public/fotos/barberia.webp"
 import tijuana from "../../public/fotos/tijuana.webp"
 import planRosa from "../../public/fotos/plan-rosa.webp"
@@ -53,20 +53,20 @@ const servicios = [
   ["Puntos de venta", "Instalación y personalización para tiendas, restaurantes y comercios, con sistema propio en la nube.", "#contacto", tienda],
   ["Servicio técnico", "Mantenimiento de equipos, redes, instalación y soporte a los sistemas que ya tienes.", "#contacto", servidores],
   ["Desarrollo web", "Sitios rápidos que convierten visitas en clientes.", "/servicios/desarrollo-web", codigo],
-  ["Marketing digital", "Estrategia, contenido y campañas.", "/servicios/marketing-digital", cafe],
+  ["Marketing digital", "Estrategia, contenido y campañas.", "/servicios/marketing-digital", arco],
   ["Consultoría IT", "Te ayudamos a decidir antes de invertir.", "/servicios/consultoria-it", pizarron],
 ]
 
 const de = (name) => productos.find((p) => p.name === name)
 // Cada sistema dentro del lugar donde se usa
 const escenas = [
+  ["cafeteria", "Cafetería", de("Faro"), cafe],
   ["tienda", "Tienda", de("Mitiendita"), tienda],
   ["clinica", "Clínica", de("Caresia"), consultorio],
-  ["cocina", "Cocina", de("Mirestaurante"), cocina],
   ["ciudad", "Ciudad", de("Camión TJ"), tijuana],
   ["barberia", "Barbería", de("Barbella"), barberia],
 ]
-const otros = ["Faro", "BeHive", "Grids", "internships.gg"].map(de)
+const otros = ["Mirestaurante", "BeHive", "Grids", "internships.gg"].map(de)
 
 function Abrir({ p, className }) {
   return p.live ? (
