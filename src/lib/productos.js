@@ -1,0 +1,27 @@
+import barbellaWeb from "../../public/productos/barbella-cobro.jpg"
+import barbellaMovil from "../../public/productos/barbella-movil.jpg"
+import caresiaWeb from "../../public/productos/caresia-web.jpg"
+import caresiaMovil from "../../public/productos/caresia-movil.jpg"
+import tienditaWeb from "../../public/productos/mitiendita-landing.jpg"
+import tienditaMovil from "../../public/productos/mitiendita-movil.jpg"
+import camionWeb from "../../public/productos/camion-web.jpg"
+import camionMovil from "../../public/productos/camion-movil.jpg"
+import faroWeb from "../../public/productos/faro-web.jpg"
+import gridsWeb from "../../public/productos/grids-web.jpg"
+import gridsMovil from "../../public/productos/grids-movil.jpg"
+import restauranteWeb from "../../public/productos/mirestaurante-landing.webp"
+import internshipsWeb from "../../public/productos/internships-landing.png"
+import behiveWeb from "../../public/productos/behive-landing.jpg"
+
+// Los nueve productos propios. Con `live` se pueden abrir hoy; los demás se enseñan con una demo.
+export const productos = [
+  { name: "Mitiendita", live: "https://mitiendita.software", text: "Punto de venta en la nube para abarrotes y comercios. Abre caja desde el celular, la tablet o la PC sin instalar nada.", web: [tienditaWeb, "Página de inicio de Mitiendita"], phone: [tienditaMovil, "Pantalla de venta de Mitiendita en el celular"] },
+  { name: "Caresia", live: "https://caresia.mx", text: "Agenda, expedientes, recetas y cobros para clínicas dentales y consultorios. Funciona desde el navegador.", web: [caresiaWeb, "Página de Caresia con su agenda de citas"], phone: [caresiaMovil, "Panel de inicio de Caresia en el celular"] },
+  { name: "Barbella", live: "https://barbella.mx", text: "Agenda por persona que no deja empalmar, anticipos y caja para barberías, salones de uñas, pestañas y spas.", web: [barbellaWeb, "Pantalla de cobro de Barbella con datos de ejemplo"], phone: [barbellaMovil, "Cobro en Barbella desde el celular"] },
+  { name: "Camión TJ", live: "https://camion.15-235-62-27.sslip.io", text: "Rutas reales de Tijuana: camiones, taxis de ruta y calafias. Qué tomar, cuánto cuesta y cómo llegar a la parada.", web: [camionWeb, "Pantallas de búsqueda, opciones y detalle de Camión TJ"], phone: [camionMovil, "Camino a pie a la parada en Camión TJ"] },
+  { name: "Faro", live: "https://faro.hyperionmkt.com", text: "Pegas la dirección de tu sitio y la IA investiga tu negocio, elige los temas y escribe y publica artículos con imagen.", web: [faroWeb, "Página de inicio de Faro"] },
+  { name: "Grids", live: "https://miinfo.15-235-62-27.sslip.io", text: "Fotos, WhatsApp, redes, menú y agenda de un negocio en un solo enlace para compartir.", web: [gridsWeb, "Página de inicio de Grids con un ejemplo"], phone: [gridsMovil, "Grids en el celular"] },
+  { name: "Mirestaurante", text: "Comandas del mesero a la cocina y de la cocina a la caja, con mapa de mesas en vivo.", web: [restauranteWeb, "Pase de cocina de Mirestaurante"] },
+  { name: "BeHive", text: "Mesa de ayuda en español: tickets, SLA, centro de ayuda y reportes para empresas en México.", web: [behiveWeb, "Página de inicio de BeHive"] },
+  { name: "internships.gg", text: "Misiones reales en empresas para universitarios: freelance, remotas y por proyecto, con portafolio.", web: [internshipsWeb, "Página de inicio de internships.gg"] },
+]

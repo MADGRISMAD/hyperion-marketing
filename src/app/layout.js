@@ -2,26 +2,12 @@ import React from "react"
 import Script from "next/script"
 import localFont from "next/font/local"
 import "../app/globals.css"
-import { ThemeProvider } from "../components/ThemeProvider"
 import { Analytics } from "@vercel/analytics/react"
 import { UMAMI_URL } from "../lib/traffic.mjs"
 import { SITE, ORG_ID } from "../lib/site"
 
-// Schibsted Grotesk (variable): titulares y texto. Plex Mono: etiquetas pequeñas.
-// Van dentro del proyecto (juego latino) para que la compilación no dependa de descargarlas de Google.
-const schibsted = localFont({ src: "./fonts/schibsted.woff2", weight: "400 900", variable: "--font-schibsted", display: "swap" })
-// Space Grotesk (variable) y Space Mono: la tipografía de la marca, según el press kit. Se usan en toda la landing salvo en el hero,
-// por eso no se precargan: no compiten con lo que se ve al abrir.
-const spaceGrotesk = localFont({ src: "./fonts/SpaceGrotesk-Variable.woff2", weight: "300 700", variable: "--font-space", display: "swap", preload: false })
-const spaceMono = localFont({ src: "./fonts/SpaceMono-Regular.woff2", weight: "400", variable: "--font-spacemono", display: "swap", preload: false })
-const plex = localFont({
-  src: [
-    { path: "./fonts/plex-mono-400.woff2", weight: "400" },
-    { path: "./fonts/plex-mono-500.woff2", weight: "500" },
-  ],
-  variable: "--font-plex",
-  display: "swap",
-})
+// Rethink Sans (variable, juego latino): una sola familia para todo el sitio. Va dentro del proyecto para no depender de Google.
+const rethink = localFont({ src: "./fonts/rethink-sans-latin.woff2", weight: "400 800", variable: "--font-rethink", display: "swap" })
 
 export const metadata = {
   metadataBase: new URL("https://www.hyperionmkt.com"),
@@ -45,7 +31,7 @@ export const metadata = {
 }
 
 export const viewport = {
-  themeColor: "#f5f4f0",
+  themeColor: "#ffffff",
 }
 
 // Grafo de la marca: las demás páginas (productos, blog) enlazan a la organización por su @id
@@ -77,12 +63,10 @@ const organizationLd = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="es" suppressHydrationWarning className={`${schibsted.variable} ${plex.variable} ${spaceGrotesk.variable} ${spaceMono.variable}`}>
+    <html lang="es" className={rethink.variable}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationLd) }} />
-        <ThemeProvider attribute="class" defaultTheme="light" forcedTheme="light" disableTransitionOnChange>
-          {children}
-        </ThemeProvider>
+        {children}
 
         {/* Google Analytics */}
         <Script src="https://www.googletagmanager.com/gtag/js?id=G-LZKWCDZ9L1" strategy="afterInteractive" />

@@ -9,7 +9,7 @@ export const metadata = {
 
 export default function Privacidad() {
   return (
-    <Legal title="Aviso de privacidad" updated="28 de octubre de 2026" back={["/", "Inicio"]} eyebrow="Hyperion Software">
+    <Legal title="Aviso de privacidad" updated="28 de octubre de 2026" back={["/", "al inicio"]}>
       <p>Este aviso explica qué datos recibimos cuando visitas hyperionmkt.com o nos escribes desde él. Los productos de Hyperion (por ejemplo Faro, Caresia o Mitiendita) tienen su propio aviso, que aplica al usarlos.</p>
 
       <h2>1. Quién es responsable</h2>

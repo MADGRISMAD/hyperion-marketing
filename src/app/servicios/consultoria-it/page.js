@@ -1,5 +1,4 @@
-import { Settings, Shield, Clock } from "lucide-react"
-import ServicePage from "@/components/landing/ServicePage"
+import ServicePage from "@/components/site/ServicePage"
 
 export const metadata = {
   title: "Consultoría IT | Hyperion Software",
@@ -12,7 +11,6 @@ export default function ConsultoriaIT() {
   return (
     <ServicePage
       path="/servicios/consultoria-it"
-      icon={Settings}
       title="Consultoría IT"
       intro="Te ayudamos a decidir qué tecnología conviene a tu negocio antes de invertir."
       heading="Servicios de consultoría"
@@ -26,8 +24,8 @@ export default function ConsultoriaIT() {
         "Capacitación y soporte técnico",
       ]}
       extras={[
-        { icon: Shield, title: "Seguridad informática", text: "Revisamos accesos, respaldos y actualizaciones de tus equipos y sistemas." },
-        { icon: Clock, title: "Optimización continua", text: "Monitoreamos y mejoramos constantemente tus sistemas para mantenerlos al máximo rendimiento." },
+        { title: "Seguridad informática", text: "Revisamos accesos, respaldos y actualizaciones de tus equipos y sistemas." },
+        { title: "Optimización continua", text: "Monitoreamos y mejoramos constantemente tus sistemas para mantenerlos al máximo rendimiento." },
       ]}
       ctaTitle="¿Necesitas asesoría tecnológica?"
       ctaText="Contáctanos para una consulta gratuita y descubre cómo podemos optimizar tu infraestructura tecnológica."

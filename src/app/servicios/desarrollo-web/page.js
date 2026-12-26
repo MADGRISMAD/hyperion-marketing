@@ -1,5 +1,4 @@
-import { Globe, Smartphone, Zap } from "lucide-react"
-import ServicePage from "@/components/landing/ServicePage"
+import ServicePage from "@/components/site/ServicePage"
 
 export const metadata = {
   title: "Desarrollo web | Hyperion Software",
@@ -12,7 +11,6 @@ export default function DesarrolloWeb() {
   return (
     <ServicePage
       path="/servicios/desarrollo-web"
-      icon={Globe}
       title="Desarrollo web"
       intro="Creamos sitios web modernos y funcionales que impulsan el crecimiento de tu negocio en línea."
       heading="Sitios web profesionales"
@@ -26,8 +24,8 @@ export default function DesarrolloWeb() {
         "Análisis de tráfico y conversiones",
       ]}
       extras={[
-        { icon: Smartphone, title: "Diseño responsivo", text: "Tu sitio se adapta al celular, la tablet y la computadora." },
-        { icon: Zap, title: "Rendimiento óptimo", text: "Sitios web rápidos y optimizados para mejorar la experiencia del usuario y el posicionamiento SEO." },
+        { title: "Diseño responsivo", text: "Tu sitio se adapta al celular, la tablet y la computadora." },
+        { title: "Rendimiento óptimo", text: "Sitios web rápidos y optimizados para mejorar la experiencia del usuario y el posicionamiento SEO." },
       ]}
       ctaTitle="¿Listo para comenzar tu proyecto web?"
       ctaText="Contáctanos para discutir cómo podemos ayudarte a crear el sitio web perfecto para tu negocio."

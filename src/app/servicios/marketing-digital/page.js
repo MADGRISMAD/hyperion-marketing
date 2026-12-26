@@ -1,5 +1,4 @@
-import { Megaphone, Target, BarChart3 } from "lucide-react"
-import ServicePage from "@/components/landing/ServicePage"
+import ServicePage from "@/components/site/ServicePage"
 
 export const metadata = {
   title: "Marketing digital | Hyperion Software",
@@ -12,7 +11,6 @@ export default function MarketingDigital() {
   return (
     <ServicePage
       path="/servicios/marketing-digital"
-      icon={Megaphone}
       title="Marketing digital"
       intro="Campañas, contenido y redes para que más clientes encuentren tu negocio, con métricas que puedes revisar."
       heading="Estrategias digitales"
@@ -26,8 +24,8 @@ export default function MarketingDigital() {
         "Campañas de remarketing",
       ]}
       extras={[
-        { icon: Target, title: "Audiencia objetivo", text: "Identificamos y segmentamos tu audiencia ideal para maximizar el impacto de tus campañas." },
-        { icon: BarChart3, title: "Análisis de resultados", text: "Monitoreamos y optimizamos continuamente tus campañas y ajustamos lo que no funciona." },
+        { title: "Audiencia objetivo", text: "Identificamos y segmentamos tu audiencia ideal para maximizar el impacto de tus campañas." },
+        { title: "Análisis de resultados", text: "Monitoreamos y optimizamos continuamente tus campañas y ajustamos lo que no funciona." },
       ]}
       ctaTitle="¿Listo para hacer crecer tu marca?"
       ctaText="Contáctanos para desarrollar una estrategia de marketing digital que genere resultados."
