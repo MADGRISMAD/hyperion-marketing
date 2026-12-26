@@ -1,5 +1,5 @@
 import Link from "next/link"
-import Nav, { Logo } from "./Nav"
+import Nav from "./Nav"
 import { productos } from "../../lib/productos"
 import { WHATSAPP } from "../../lib/site"
 
@@ -21,11 +21,7 @@ function Footer() {
   return (
     <footer className="pie">
       <div className="pie-cols">
-        <div>
-          <Logo variant="reverse" />
-          <p>Software a la medida, desde Tijuana para todo México.</p>
-        </div>
-        <div>
+        <div className="pie-directo">
           <h2>Contacto</h2>
           <a href={WHATSAPP} target="_blank" rel="noopener noreferrer">WhatsApp</a>
           <a href="tel:+526645798903">+52 664 579 8903</a>
@@ -44,8 +40,12 @@ function Footer() {
           {mas.map(([href, t]) => <Link key={href} href={href}>{t}</Link>)}
         </div>
       </div>
+      {/* Las letras son ventanas a una foto de Tijuana */}
       <p className="pie-letra" aria-hidden="true">hyperion.</p>
-      <p className="pie-fin">© {new Date().getFullYear()} Hyperion Software, Tijuana, B.C.</p>
+      <div className="pie-fin">
+        <p>© {new Date().getFullYear()} Hyperion Software. Hecho en Tijuana para todo México.</p>
+        <a href="#contenido">Volver arriba</a>
+      </div>
     </footer>
   )
 }

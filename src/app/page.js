@@ -6,7 +6,7 @@ import Portada from "../components/site/Portada"
 import Escenas from "../components/site/Escenas"
 import ContactForm from "../components/site/ContactForm"
 import { productos } from "../lib/productos"
-import { ORG_ID, WHATSAPP, wa } from "../lib/site"
+import { ORG_ID, wa } from "../lib/site"
 import fundicion from "../../public/fotos/fundicion.webp"
 import fundicionRosa from "../../public/fotos/fundicion-rosa.webp"
 import tienda from "../../public/fotos/tienda.webp"
@@ -150,18 +150,7 @@ export default function Home() {
         <p>Somos un solo equipo de desarrollo y soporte para empresas de todo México, en persona o a distancia. Nos llamamos como Hyperion, la secuoya más alta que se conoce: no creció de golpe, sino un anillo a la vez.</p>
       </Track>
 
-      <section id="contacto" className="contacto">
-        <div>
-          <h2>Cuéntanos qué necesitas.</h2>
-          <p>Empezamos con un diagnóstico de tu negocio. Después, un plan con tiempos y costos definidos.</p>
-          <p className="directo">
-            <a href={WHATSAPP} target="_blank" rel="noopener noreferrer">WhatsApp</a>
-            <a href="tel:+526645798903">+52 664 579 8903</a>
-            <a href="mailto:info@hyperionmkt.com">info@hyperionmkt.com</a>
-          </p>
-        </div>
-        <ContactForm />
-      </section>
+      <section id="contacto" aria-label="Pedir cotización"><ContactForm /></section>
     </Shell>
   )
 }
