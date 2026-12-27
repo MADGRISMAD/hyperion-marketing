@@ -19,6 +19,7 @@ Contacto: info@hyperionmkt.com · +52 664 579 8903 · WhatsApp https://wa.me/526
 - [Faro](https://www.hyperionmkt.com/faro): blog escrito con IA que investiga tu negocio y publica artículos con imagen, de una a tres veces por semana.
 - Camión TJ: rutas de transporte de Tijuana (camiones, taxis de ruta y calafias), con costo del pasaje y camino a pie hasta la parada.
 - Yemo Impermeabilización: sitio web de una empresa de Tijuana, con servicios, tipos de techo y cotización por WhatsApp.
+- Vale la vuelta: app para el celular que compara precios de tiendas en Tijuana, reparte la lista del mandado y arma la ruta, con la gasolina ya contada.
 
 ## Productos propios
 - [Mitiendita](https://mitiendita.software): punto de venta en la nube para abarrotes y comercios, desde celular, tablet o PC sin instalar nada.

@@ -15,6 +15,8 @@ import internshipsWeb from "../../public/productos/internships-landing.jpg"
 import behiveWeb from "../../public/productos/behive-landing.jpg"
 import yemoWeb from "../../public/productos/yemo-web.jpg"
 import yemoMovil from "../../public/productos/yemo-movil.jpg"
+import vueltaWeb from "../../public/productos/valelavuelta-web.jpg"
+import vueltaMovil from "../../public/productos/valelavuelta-movil.jpg"
 
 // `web` siempre es la landing del producto; `phone`, el sistema por dentro en el celular.
 // `vendido`: se hizo para alguien o se le vendió; los demás son propios. Con `live` se pueden abrir hoy.
@@ -25,6 +27,7 @@ export const productos = [
   { name: "Camión TJ", vendido: true, live: "https://camion.15-235-62-27.sslip.io", text: "Rutas reales de Tijuana: camiones, taxis de ruta y calafias. Qué tomar, cuánto cuesta y cómo llegar a la parada.", web: [camionWeb, "Pantallas de búsqueda, opciones y detalle de Camión TJ"], phone: [camionMovil, "Camino a pie a la parada en Camión TJ"] },
   { name: "Faro", vendido: true, live: "https://faro.hyperionmkt.com", text: "Pegas la dirección de tu sitio y la IA investiga tu negocio, elige los temas y escribe y publica artículos con imagen.", web: [faroWeb, "Página de inicio de Faro"], phone: [faroMovil, "Panel de Faro en el celular con datos de ejemplo"] },
   { name: "Yemo", vendido: true, text: "Sitio web para una empresa de impermeabilización de Tijuana: servicios, tipos de techo y cotización por WhatsApp.", web: [yemoWeb, "Página de inicio de Yemo Impermeabilización: un trabajador sobre un techo bajo la lluvia"], phone: [yemoMovil, "Servicios de Yemo en el celular"] },
+  { name: "Vale la vuelta", vendido: true, app: true, text: "Haces tu lista del mandado y te dice qué comprar en cada tienda y qué camino seguir, con la gasolina ya contada.", web: [vueltaWeb, "Portada de Vale la vuelta: mapa de Tijuana con la ruta entre tres tiendas y el precio de cada producto"], phone: [vueltaMovil, "Ruta del mandado en Vale la vuelta con datos de ejemplo"] },
   { name: "Grids", live: "https://miinfo.15-235-62-27.sslip.io", text: "Fotos, WhatsApp, redes, menú y agenda de un negocio en un solo enlace para compartir.", web: [gridsWeb, "Página de inicio de Grids: un álbum amarillo que se llena con fotos de un negocio"], phone: [gridsMovil, "Editor de Grids en el celular con la página de una florería"] },
   { name: "Mirestaurante", text: "Comandas del mesero a la cocina y de la cocina a la caja, con mapa de mesas en vivo.", web: [restauranteWeb, "Pase de cocina de Mirestaurante"] },
   { name: "BeHive", text: "Mesa de ayuda en español: tickets, SLA, centro de ayuda y reportes para empresas en México.", web: [behiveWeb, "Página de inicio de BeHive"] },

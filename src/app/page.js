@@ -22,6 +22,7 @@ import servidores from "../../public/fotos/servidores.webp"
 import codigo from "../../public/fotos/codigo.webp"
 import cafe from "../../public/fotos/cafe.webp"
 import techo from "../../public/fotos/techo.webp"
+import mercado from "../../public/fotos/mercado.webp"
 import pizarron from "../../public/fotos/pizarron.webp"
 
 // Cada producto con sitio propio, como aplicación de la organización (solo datos que ya muestra la página)
@@ -64,6 +65,7 @@ const vendidos = [
   ["cafeteria", "Cafetería", de("Faro"), cafe],
   ["ciudad", "Ciudad", de("Camión TJ"), tijuana],
   ["techo", "Techos", de("Yemo"), techo],
+  ["mercado", "Mercado", de("Vale la vuelta"), mercado],
 ]
 const propios = [
   ["tienda", "Tienda", de("Mitiendita"), tienda],
@@ -74,7 +76,9 @@ const otros = ["Mirestaurante", "BeHive", "Grids", "internships.gg"].map(de)
 
 function Abrir({ p, className }) {
   if (p.live) return <a href={p.live} target="_blank" rel="noopener noreferrer" className={className}>Abrir {p.name}</a>
-  const [texto, mensaje] = p.vendido
+  const [texto, mensaje] = p.vendido && p.app
+    ? ["Quiero una app así", `Hola Hyperion, vi la app ${p.name} y quiero una así`]
+    : p.vendido
     ? ["Quiero un sitio así", `Hola Hyperion, vi el sitio de ${p.name} y quiero uno así para mi negocio`]
     : ["Pedir una demo", `Hola Hyperion, me gustaría ver una demo de ${p.name}`]
   return <a href={wa(mensaje)} target="_blank" rel="noopener noreferrer" className={className} aria-label={`${texto}: ${p.name}, por WhatsApp`}>{texto}</a>
@@ -124,7 +128,7 @@ export default function Home() {
         </div>
       </Portada>
 
-      <Obras id="productos" escenas={vendidos} titulo="Hechos para clientes." texto="Tres proyectos vendidos: un blog que se escribe con IA, una app de transporte y el sitio web de un negocio de Tijuana." />
+      <Obras id="productos" escenas={vendidos} titulo="Hechos para clientes." texto="Cuatro proyectos vendidos: un blog que se escribe con IA, una app de transporte, el sitio web de un negocio de Tijuana y una app para gastar menos en el mandado." />
       <Obras id="propios" escenas={propios} titulo="Productos propios." texto="Siete sistemas que diseñamos, programamos y mantenemos nosotros. Cuatro están en línea: entra y úsalos." />
 
       <section className="otros" aria-label="Más productos propios">
