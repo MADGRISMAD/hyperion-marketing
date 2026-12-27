@@ -11,7 +11,7 @@ import faroMovil from "../../public/productos/faro-movil.jpg"
 import gridsWeb from "../../public/productos/grids-web.jpg"
 import gridsMovil from "../../public/productos/grids-movil.jpg"
 import restauranteWeb from "../../public/productos/mirestaurante-landing.webp"
-import internshipsWeb from "../../public/productos/internships-landing.png"
+import internshipsWeb from "../../public/productos/internships-landing.jpg"
 import behiveWeb from "../../public/productos/behive-landing.jpg"
 import yemoWeb from "../../public/productos/yemo-web.jpg"
 import yemoMovil from "../../public/productos/yemo-movil.jpg"
@@ -28,5 +28,5 @@ export const productos = [
   { name: "Grids", live: "https://miinfo.15-235-62-27.sslip.io", text: "Fotos, WhatsApp, redes, menú y agenda de un negocio en un solo enlace para compartir.", web: [gridsWeb, "Página de inicio de Grids: un álbum amarillo que se llena con fotos de un negocio"], phone: [gridsMovil, "Editor de Grids en el celular con la página de una florería"] },
   { name: "Mirestaurante", text: "Comandas del mesero a la cocina y de la cocina a la caja, con mapa de mesas en vivo.", web: [restauranteWeb, "Pase de cocina de Mirestaurante"] },
   { name: "BeHive", text: "Mesa de ayuda en español: tickets, SLA, centro de ayuda y reportes para empresas en México.", web: [behiveWeb, "Página de inicio de BeHive"] },
-  { name: "internships.gg", text: "Misiones reales en empresas para universitarios: freelance, remotas y por proyecto, con portafolio.", web: [internshipsWeb, "Página de inicio de internships.gg"] },
+  { name: "internships.gg", text: "Bolsa de trabajo que conecta a estudiantes universitarios con empresas de México.", web: [internshipsWeb, "Portada de internships.gg: su mascota con birrete sobre el buscador de vacantes"] },
 ]

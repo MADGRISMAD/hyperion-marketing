@@ -26,7 +26,7 @@ Contacto: info@hyperionmkt.com · +52 664 579 8903 · WhatsApp https://wa.me/526
 - [Barbella](https://barbella.mx): agenda por persona, anticipos y caja para barberías, salones de uñas, pestañas y spas.
 - Grids: fotos, WhatsApp, redes, menú y agenda de un negocio en un solo enlace.
 - Mirestaurante (demo bajo pedido): comandas del mesero a la cocina y a la caja, con mapa de mesas en vivo.
-- internships.gg (demo bajo pedido): misiones reales en empresas para universitarios.
+- internships.gg (demo bajo pedido): bolsa de trabajo que conecta a estudiantes universitarios con empresas.
 - BeHive (demo bajo pedido): mesa de ayuda en español con tickets, SLA, centro de ayuda y reportes.
 
 ## Blog
