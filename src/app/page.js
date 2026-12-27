@@ -21,6 +21,7 @@ import archivo from "../../public/fotos/archivo.webp"
 import servidores from "../../public/fotos/servidores.webp"
 import codigo from "../../public/fotos/codigo.webp"
 import cafe from "../../public/fotos/cafe.webp"
+import techo from "../../public/fotos/techo.webp"
 import pizarron from "../../public/fotos/pizarron.webp"
 
 // Cada producto con sitio propio, como aplicación de la organización (solo datos que ya muestra la página)
@@ -58,21 +59,50 @@ const servicios = [
 ]
 
 const de = (name) => productos.find((p) => p.name === name)
-// Cada sistema dentro del lugar donde se usa
-const escenas = [
+// Cada proyecto dentro del lugar donde se usa
+const vendidos = [
   ["cafeteria", "Cafetería", de("Faro"), cafe],
+  ["ciudad", "Ciudad", de("Camión TJ"), tijuana],
+  ["techo", "Techos", de("Yemo"), techo],
+]
+const propios = [
   ["tienda", "Tienda", de("Mitiendita"), tienda],
   ["clinica", "Clínica", de("Caresia"), consultorio],
-  ["ciudad", "Ciudad", de("Camión TJ"), tijuana],
   ["barberia", "Barbería", de("Barbella"), barberia],
 ]
 const otros = ["Mirestaurante", "BeHive", "Grids", "internships.gg"].map(de)
 
 function Abrir({ p, className }) {
-  return p.live ? (
-    <a href={p.live} target="_blank" rel="noopener noreferrer" className={className}>Abrir {p.name}</a>
-  ) : (
-    <a href={wa(`Hola Hyperion, me gustaría ver una demo de ${p.name}`)} target="_blank" rel="noopener noreferrer" className={className} aria-label={`Pedir una demo de ${p.name} por WhatsApp`}>Pedir una demo</a>
+  if (p.live) return <a href={p.live} target="_blank" rel="noopener noreferrer" className={className}>Abrir {p.name}</a>
+  const [texto, mensaje] = p.vendido
+    ? ["Quiero un sitio así", `Hola Hyperion, vi el sitio de ${p.name} y quiero uno así para mi negocio`]
+    : ["Pedir una demo", `Hola Hyperion, me gustaría ver una demo de ${p.name}`]
+  return <a href={wa(mensaje)} target="_blank" rel="noopener noreferrer" className={className} aria-label={`${texto}: ${p.name}, por WhatsApp`}>{texto}</a>
+}
+
+function Obras({ id, titulo, texto, escenas }) {
+  return (
+    <section id={id} className="obras">
+      <div className="obras-inicio">
+        <h2>{titulo}</h2>
+        <p>{texto}</p>
+      </div>
+      <Escenas label={titulo} index={escenas.map(([id, label]) => [id, label])}>
+        {escenas.map(([id, , p, foto]) => (
+          <article key={id} id={id} className="escena">
+            <div className="escena-fija">
+              <Image src={foto} alt="" fill sizes="100vw" quality={72} className="escena-foto" />
+              <h3>{p.name}</h3>
+              <div className="escena-dice"><p>{p.text}</p><Abrir p={p} className="bt bt-g bt-r" /></div>
+              <div className={p.phone ? "escena-pantalla" : "escena-pantalla sin-cel"}>
+                <Image src={p.web[0]} alt={p.web[1]} sizes="(min-width: 900px) 56vw, 90vw" />
+                {p.phone && <Image src={p.phone[0]} alt={p.phone[1]} sizes="240px" className="cel" />}
+              </div>
+            </div>
+          </article>
+        ))}
+      </Escenas>
+    </section>
   )
 }
 
@@ -94,29 +124,10 @@ export default function Home() {
         </div>
       </Portada>
 
-      <section id="productos" className="obras">
-        <div className="obras-inicio">
-          <h2>Entra y úsalos.</h2>
-          <p>Nueve sistemas diseñados y programados por el mismo equipo que haría el tuyo. Seis están en línea ahora mismo.</p>
-        </div>
-        <Escenas index={escenas.map(([id, label]) => [id, label])}>
-          {escenas.map(([id, , p, foto]) => (
-            <article key={id} id={id} className="escena">
-              <div className="escena-fija">
-                <Image src={foto} alt="" fill sizes="100vw" quality={72} className="escena-foto" />
-                <h3>{p.name}</h3>
-                <div className="escena-dice"><p>{p.text}</p><Abrir p={p} className="bt bt-g bt-r" /></div>
-                <div className={p.phone ? "escena-pantalla" : "escena-pantalla sin-cel"}>
-                  <Image src={p.web[0]} alt={p.web[1]} sizes="(min-width: 900px) 56vw, 90vw" />
-                  {p.phone && <Image src={p.phone[0]} alt={p.phone[1]} sizes="240px" className="cel" />}
-                </div>
-              </div>
-            </article>
-          ))}
-        </Escenas>
-      </section>
+      <Obras id="productos" escenas={vendidos} titulo="Hechos para clientes." texto="Tres proyectos vendidos: un blog que se escribe con IA, una app de transporte y el sitio web de un negocio de Tijuana." />
+      <Obras id="propios" escenas={propios} titulo="Productos propios." texto="Siete sistemas que diseñamos, programamos y mantenemos nosotros. Cuatro están en línea: entra y úsalos." />
 
-      <section className="otros" aria-label="Más productos">
+      <section className="otros" aria-label="Más productos propios">
         {otros.map((p) => (
           <article key={p.name}>
             <div className="otros-pantalla">

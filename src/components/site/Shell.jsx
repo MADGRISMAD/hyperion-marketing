@@ -32,7 +32,7 @@ function Footer() {
           {servicios.map(([href, t]) => <Link key={href} href={href}>{t}</Link>)}
         </div>
         <div>
-          <h2>Productos</h2>
+          <h2>Proyectos</h2>
           {productos.filter((p) => p.live).map((p) => <a key={p.name} href={p.live} target="_blank" rel="noopener noreferrer">{p.name}</a>)}
         </div>
         <div>

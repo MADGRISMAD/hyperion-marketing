@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react"
 
 // Escenas a pantalla completa que se cubren una a otra (sticky, en CSS). Aquí solo: marcar la actual en el índice
 // y, con teclado, llevar a la vista la escena del enlace enfocado.
-export default function Escenas({ index, children }) {
+export default function Escenas({ index, label, children }) {
   const ref = useRef(null)
   useEffect(() => {
     const el = ref.current
@@ -36,7 +36,7 @@ export default function Escenas({ index, children }) {
   return (
     <div ref={ref} className="escenas">
       {children}
-      <nav className="indice" aria-label="Sistemas por tipo de negocio">
+      <nav className="indice" aria-label={label}>
         {index.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
       </nav>
     </div>

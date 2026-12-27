@@ -96,6 +96,7 @@ body:has(.sobre-foto) .nav[data-arriba] :focus-visible { outline-color: #fff; }
 .escena-fija::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top right, #141414 0%, #141414b8 24%, #14141400 56%); }
 #barberia .escena-foto { object-position: 50% 34%; }
 #clinica .escena-foto { filter: brightness(0.5) saturate(1.15); }
+#techo .escena-foto { filter: brightness(0.42) saturate(1.15); }
 .escena h3 { position: absolute; left: calc(var(--m) - 0.05em); top: calc(var(--nav) + 2.4svh); font-size: min(13.4vw, 27svh); letter-spacing: -0.045em; line-height: 0.92; white-space: nowrap; }
 .escena-dice { position: absolute; left: var(--m); bottom: calc(var(--i) + 5svh); width: 27vw; max-width: 440px; display: grid; justify-items: start; gap: 24px; }
 .escena-dice p { font-size: clamp(18px, 1.5vw, 23px); font-weight: 550; line-height: 1.36; text-shadow: 0 1px 14px #000a; }
@@ -103,7 +104,7 @@ body:has(.sobre-foto) .nav[data-arriba] :focus-visible { outline-color: #fff; }
 .escena-pantalla { --a: min(55vw, 96svh); position: absolute; right: calc(var(--m) + 3vw); bottom: calc(var(--i) + 5svh); width: var(--a); transform: translateY(calc((1 - var(--p)) * 34svh)); }
 .escena-pantalla > img:first-child { width: 100%; height: calc(var(--a) * 0.6); object-fit: cover; object-position: 0 0; border-radius: 8px; box-shadow: 0 30px 70px #0009; }
 .escena-pantalla .cel { position: absolute; right: -3vw; bottom: -2.4svh; width: calc(var(--a) * 0.21); height: auto; aspect-ratio: 9/18.5; object-fit: cover; object-position: 0 0; border: 5px solid var(--color-ink); border-radius: 24px; box-shadow: 0 24px 50px #0009; transform: translateY(calc((1 - var(--p)) * 26svh)); }
-.indice { position: sticky; bottom: 0; z-index: 3; display: grid; grid-template-columns: repeat(5, 1fr); height: var(--i); background: var(--color-ink); }
+.indice { position: sticky; bottom: 0; z-index: 3; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; height: var(--i); background: var(--color-ink); }
 .indice a { display: grid; place-items: center; font-weight: 650; transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out); }
 .indice a[aria-current] { background: var(--color-pink); color: var(--color-ink); }
 .indice a:focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
@@ -255,6 +256,7 @@ body:has(.sobre-foto) .nav[data-arriba] :focus-visible { outline-color: #fff; }
   .escena-fija::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top right, #141414 0%, #141414b8 24%, #14141400 56%); }
 #barberia .escena-foto { object-position: 50% 34%; }
 #clinica .escena-foto { filter: brightness(0.5) saturate(1.15); }
+#techo .escena-foto { filter: brightness(0.42) saturate(1.15); }
 .escena h3 { font-size: 14.6vw; top: calc(var(--nav) + 14px); }
   .escena-pantalla { --a: calc(100vw - var(--m) * 2); right: var(--m); bottom: auto; top: calc(var(--nav) + 14px + 17vw); }
   .escena-pantalla .cel { right: 10px; bottom: -13svh; width: 27vw; border-radius: 18px; }
