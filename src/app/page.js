@@ -34,7 +34,7 @@ const productsLd = {
       "@type": "SoftwareApplication",
       name: p.name,
       // las direcciones temporales (*.sslip.io) no se publican como URL del producto
-      ...(p.live.includes("sslip.io") ? {} : { url: p.live }),
+      ...(p.live.includes("sslip.io") || p.live.startsWith("/") ? {} : { url: p.live }),
       description: p.text,
       applicationCategory: { Caresia: "HealthApplication", "Camión TJ": "TravelApplication" }[p.name] || "BusinessApplication",
       operatingSystem: "Web",
