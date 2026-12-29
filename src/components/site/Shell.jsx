@@ -38,6 +38,7 @@ function Footer() {
         <div>
           <h2>Más</h2>
           {mas.map(([href, t]) => <Link key={href} href={href}>{t}</Link>)}
+          <a href="/portafolio">Portafolio de Manuel Sabino</a>
         </div>
       </div>
       {/* Las letras son ventanas a una foto de Tijuana */}

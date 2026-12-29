@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MetaBet Feeds</title>
+<meta name="description" content="Pick a game, choose the sports data an ad will carry, see it on TV and phone, and get the price. Portfolio demo with sample data.">
+<meta name="theme-color" content="#002455"><link rel="icon" href="data:,">
+<link rel="preload" href="letra/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <h1>MetaBet Feeds</h1>
+  <form id="find" aria-label="Find games">
+    <label class="league"><span>League</span><select id="sport"></select></label>
+    <label><span>From</span><input type="date" id="from" required></label>
+    <label><span>To</span><input type="date" id="to" required></label>
+  </form>
+  <button type="button" class="link" id="about">Sample data</button>
+</header>
+<main>
+  <section id="list" aria-labelledby="lt">
+    <div class="top"><h2 id="lt">Games</h2><p id="count" role="status"></p></div>
+    <input type="search" id="q" placeholder="Search team, channel or place" aria-label="Search team, channel or place" autocomplete="off">
+    <div id="games"></div>
+    <button type="button" class="link" id="csv">Download list (CSV)</button>
+  </section>
+  <section id="stage" aria-label="Ad preview">
+    <div class="head"><h2 id="title"></h2><p id="when"></p></div>
+    <div class="screens">
+      <figure class="tv"><div class="screen"><img src="img/pelicula.webp" alt="A crowd of the living dead walking at night, in black and white"><div id="tvad"></div></div><figcaption><b>TV</b> <span id="tvnote"></span></figcaption></figure>
+      <figure class="phone"><div class="screen"><article><h3>Night of the Living Dead still scares people</h3><p>It was made in 1968 with very little money.</p><div id="webad"></div><p>Most of it takes place in one farmhouse, in one night.</p></article></div><figcaption><b>Phone</b> <span id="webnote"></span></figcaption></figure>
+    </div>
+    <div class="facts"><section><h3>Game</h3><dl id="fgame"></dl></section><section><h3>Odds</h3><div id="fodds"></div></section><section><h3>This ad</h3><dl id="fad"></dl></section></div>
+  </section>
+  <section id="data" aria-labelledby="dt">
+    <div class="top"><h2 id="dt">Data in the ad</h2><label><span class="sr">Price period</span><select id="period"><option value="0">Weekly</option><option value="1">Monthly</option><option value="2">Season</option></select></label></div>
+    <ul id="feeds"></ul>
+    <div class="sum"><p id="pack"></p><p class="tot"><span>Total <span id="per"></span></span><output id="total"></output></p><button type="button" class="btn" id="copy">Copy summary</button><p id="said" role="status"></p></div>
+  </section>
+</main>
+<dialog id="info" aria-labelledby="it"><h2 id="it">Sample data</h2><p>The soccer teams are real. Their games, scores, records, injuries and odds here are made up, and so are the prices and all other teams. Nothing is sent to any server.</p><p>Team names and logos belong to their clubs.</p><p>Demo by Manuel Sabino. It is not an official Kargo product.</p><p>Film still: Night of the Living Dead (1968), marked as public domain on Wikimedia Commons. The ad is a real one for Mi Tiendita, also by Manuel. Its use here is an example, not a campaign that ran on Kargo.</p><form method="dialog"><button class="btn">Close</button></form></dialog>
+</body>
+</html>

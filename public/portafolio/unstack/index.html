@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unstack</title>
+  <meta name="description" content="See which ad covers another, by how much, and whether it was fixed. Portfolio demo with sample data.">
+  <meta name="theme-color" content="#d9e0e4">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath fill='%23dc2f16' d='M3 12h16v15H3z'/%3E%3Cpath fill='%2310181d' d='M11 3h16v15h-5V9H11z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#/today"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path fill="#dc2f16" d="M3 12h16v15H3z"/><path fill="#10181d" d="M11 3h16v15h-5V9H11z"/></svg>Unstack</a>
+    <nav id="nav" aria-label="Main"></nav>
+    <button type="button" class="demo" data-act="about">Sample data</button>
+  </header>
+  <main id="main" tabindex="-1"></main>
+  <p class="toast" id="toast" role="status" hidden></p>
+  <dialog id="dialog" aria-labelledby="dt"></dialog>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -18,6 +18,7 @@ module.exports = {
   },
   additionalPaths: async () => {
     const paths = []
+    const portafolio = [{ loc: '/portafolio' }, { loc: '/portafolio/en' }]
     try {
       let page = 1
       let totalPages = 1
@@ -35,6 +36,6 @@ module.exports = {
     } catch (error) {
       console.warn('[next-sitemap] No se pudieron cargar todos los artículos de Faro:', error.message)
     }
-    return paths
+    return [...portafolio, ...paths]
   },
 }

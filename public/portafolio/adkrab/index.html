@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ad-krab: ver un anuncio</title>
+<link rel="icon" href="img/cangrejo.webp">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main class="app">
+  <section class="entrada" aria-labelledby="t">
+    <header><span class="logo"><img src="img/cangrejo-blanco.svg" alt="" width="46" height="46">ad-krab</span><small>Datos de ejemplo</small></header>
+
+    <h1 id="t"><label for="resp">Pega la respuesta del servidor</label></h1>
+    <div class="editor">
+      <div class="fondo" id="fondo" aria-hidden="true"></div>
+      <textarea id="resp" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="estado" placeholder='{ "seatbid": [{ "bid": [{ "adm": "…" }] }] }'></textarea>
+    </div>
+    <div class="pie"><p class="estado" id="estado" role="status"></p><button id="enlace">Copiar enlace</button></div>
+
+    <div class="recientes">
+      <div class="r-cab">
+        <h2>O toma una de las últimas 24 horas</h2>
+        <div class="filtros">
+          <input id="q" type="search" placeholder="Campaña o sitio" aria-label="Buscar por campaña o sitio">
+          <select id="disp" aria-label="Dispositivo"><option value="">Todos</option><option>Computadora</option><option>Celular</option></select>
+        </div>
+      </div>
+      <ul id="lista"></ul>
+    </div>
+  </section>
+
+  <section class="salida" aria-label="Resultado">
+    <div class="barra">
+      <div class="seg" role="group" aria-label="Qué ver">
+        <button data-vista="nota" aria-pressed="true">En la nota</button><button data-vista="codigo" aria-pressed="false">Código</button>
+      </div>
+      <div class="seg solo-nota" role="group" aria-label="Tamaño de pantalla">
+        <button data-ancho="Computadora" aria-pressed="true">Computadora</button><button data-ancho="Celular" aria-pressed="false">Celular</button>
+      </div>
+      <label class="lugar solo-nota"><span class="oculto">Lugar en la nota</span><select id="lugar"><option value="medio">A media nota</option><option value="final">Al final</option></select></label>
+      <button class="lin solo-nota" id="otra">Correr otra vez</button>
+      <button class="rojo" id="copiar">Copiar código</button>
+    </div>
+
+    <div class="mesa" id="mesa">
+      <article class="nota" id="nota">
+        <p class="cabeza">La Gaceta de Prueba</p>
+        <p class="secc"><span>Ciudad</span><span>Economía</span><span>Deportes</span><span>Cultura</span></p>
+        <h2>Reabre el bulevar sur después de ocho meses de obra</h2>
+        <img src="img/bulevar.webp" alt="Bulevar con autos y la ciudad al fondo" width="1400" height="680">
+        <div class="texto">
+          <p>Desde las seis de la mañana volvió a circular el tráfico por los dos sentidos. Los comercios de la zona esperan recuperar a su clientela antes de que termine el año.</p>
+          <div class="hueco" data-lugar="medio"></div>
+          <p>La obra cambió el drenaje de once cuadras y sumó un carril para el transporte público. Falta pintar los cruces peatonales y reponer el alumbrado del último tramo.</p>
+          <p>Los vecinos piden que el estacionamiento junto al parque vuelva a abrir pronto. Mientras tanto, la ruta de camiones seguirá pasando por la calle de atrás.</p>
+          <div class="hueco" data-lugar="final"></div>
+        </div>
+      </article>
+    </div>
+    <pre class="codigo" id="codigo" tabindex="0" hidden></pre>
+    <div class="registro">
+      <div><h2>Qué hizo el anuncio</h2><button id="limpiar">Limpiar</button></div>
+      <ol id="log" role="log" tabindex="0" aria-label="Registro del anuncio"></ol>
+    </div>
+  </section>
+</main>
+<script src="datos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

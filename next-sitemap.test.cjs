@@ -9,6 +9,7 @@ test('sitemap: paginación, fecha de modificación y fallos de Faro', async (t) 
   t.after(() => { global.fetch = fetch; console.warn = warn })
   console.warn = (...args) => warnings.push(args)
   const calls = []
+  const portafolio = ['/portafolio', '/portafolio/en']
   global.fetch = async (url, options) => {
     calls.push(url)
     assert.ok(options.signal)
@@ -18,12 +19,12 @@ test('sitemap: paginación, fecha de modificación y fallos de Faro', async (t) 
     return { ok: true, json: async () => data }
   }
   const paths = await config.additionalPaths()
-  assert.deepEqual(paths.map((p) => p.loc), ['/blog/post-1', '/blog/post-2'])
-  assert.ok(paths.every((p) => p.lastmod === '2026-10-26T02:24:54.442662Z'))
+  assert.deepEqual(paths.map((p) => p.loc), [...portafolio, '/blog/post-1', '/blog/post-2'])
+  assert.ok(paths.slice(2).every((p) => p.lastmod === '2026-10-26T02:24:54.442662Z'))
   assert.equal(calls.length, 4)
   for (const response of [() => { throw new Error('sin conexión') }, () => ({ ok: false, status: 503 }), () => ({ ok: true, json: async () => ({}) })]) {
     global.fetch = async () => response()
-    assert.deepEqual(await config.additionalPaths(), [])
+    assert.deepEqual((await config.additionalPaths()).map((p) => p.loc), portafolio)
   }
   assert.equal(warnings.length, 3)
   assert.equal(config.siteUrl, 'https://www.hyperionmkt.com')

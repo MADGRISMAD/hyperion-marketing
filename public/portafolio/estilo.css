@@ -1,0 +1,158 @@
+@font-face{font-family:Archivo;src:url(letra/archivo.woff2) format("woff2");font-weight:400 800;font-stretch:75% 125%;font-display:swap}
+:root{--lomo:52px;--carmin:#c9164a;--amarillo:#ffc72c;--negro:#1b1a17;--petroleo:#1d5560;--celeste:#e7edf3;--cafe:#4b2a1c;--lima:#d3e65c;--cielo:#a9c8ea;--brote:#7ed957;--tinta:#16181d;--sale:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:24px}
+body{font:500 18px/1.45 Archivo,"Archivo Fallback",Arial,sans-serif;color:var(--tinta);background:#fff;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:.08em}
+h1,h2,h3{font-weight:700;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+p{text-wrap:pretty}
+ul{list-style:none;padding:0}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.saltar{position:absolute;left:12px;top:-80px;background:#fff;color:var(--tinta);padding:12px 18px;z-index:50}.saltar:focus{top:12px}
+.boton{display:inline-block;font:inherit;font-weight:700;text-decoration:none;padding:14px 22px;border:0;cursor:pointer;background:var(--bf,#fff);color:var(--bt,#16181d);transition:transform .16s var(--sale)}
+.boton:active{transform:scale(.97)}
+.menu{display:flex;flex-wrap:wrap;gap:2px 14px;font-weight:600;font-size:16px}
+.menu a{text-decoration:none;padding:8px 0}
+@media (hover:hover){.menu a:hover,.lista a:hover h3{text-decoration:underline;text-decoration-thickness:.08em;text-underline-offset:.22em}}
+
+/* Salas: una por trabajo. Cada proyecto pone su color, su captura completa y una frase */
+.sala{position:relative;overflow:hidden;background:var(--f);color:var(--t);transition:background-color .4s var(--sale),color .4s var(--sale)}
+.lomo,.indice{display:none}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.yo{--f:var(--cielo);--t:#0d1b30}
+.yo .interior{padding:28px 20px 0}
+.casa{padding:24px 20px 20px;margin-bottom:22px;background:var(--cf,transparent);color:var(--ct,inherit)}
+.casa h2{display:flex;align-items:center;gap:.24em;font-size:46px;letter-spacing:-.035em;line-height:1}
+.sello{--g:40px;max-width:none;display:block;flex:none;height:var(--g);width:calc(var(--g)*var(--r))}#sala-hyperion .sello{--g:54px}#sala-banco .sello{--g:34px}
+.tinta{background:currentColor;-webkit-mask:center/contain no-repeat;mask:center/contain no-repeat}
+.casa p{margin-top:14px;font-size:17px}.casa a{display:inline-block;padding:6px 0;font-weight:700}
+.nombre{font-size:clamp(62px,19.400vw,150px);font-stretch:112%;font-weight:750;line-height:.86;letter-spacing:-.04em;margin-top:26px}
+.quien{margin-top:22px;max-width:23em;font-size:20px}
+.quien a{font-weight:700;display:block;width:max-content;padding:6px 0}
+.figura{display:block;pointer-events:none}
+.yo .figura{max-width:none;width:128%;margin:10px 0 -30px -12%}
+/* En celular los proyectos se pasan deslizando */
+.pista{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}.pista::-webkit-scrollbar{display:none}
+.obra{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;scroll-margin-top:150px;background:var(--f);color:var(--t);padding:0 20px 8px}
+.obra .figura{width:100%;border-radius:8px;box-shadow:0 0 0 1px #8883,0 12px 30px #0003}
+.quees{display:flex;align-items:center;gap:14px;margin-top:24px}.quees img{width:44px;height:44px;object-fit:contain}
+.ficha h3{font-size:29px;letter-spacing:-.03em;line-height:1.05}.ficha time{display:block;font-size:16px;margin-top:3px}
+.ficha p{margin-top:14px;max-width:34em;font-size:18px;line-height:1.4}
+.ficha>a{display:inline-block;margin-top:6px;padding:8px 0;font-weight:700}
+#camion{display:grid;grid-template-columns:minmax(0,43%) 1fr;gap:20px;align-items:start}#camion .figura{border-radius:20px}#camion .quees{margin-top:8px;display:block}#camion .quees img{margin-bottom:12px}
+.pasar{display:flex;align-items:center;justify-content:space-between;padding:10px 12px 26px;font-weight:650;font-size:17px}
+.pasar button{width:52px;height:48px;display:grid;place-items:center;background:none;border:0;color:inherit;cursor:pointer}.pasar button:disabled{opacity:.3;cursor:default}
+/* G'sprout: los querubines de Rafael, por el hackathon Renaissance */
+#gsprout{background:#dfe8e6 url(img/renacimiento.webp) left bottom/cover no-repeat}
+@media (max-width:759px){#gsprout{padding-bottom:140px}}
+@media (max-width:360px){.casa{padding:16px 20px 12px;margin-bottom:14px}.casa p{margin-top:8px;font-size:16px}.quees{margin-top:16px}.ficha p{margin-top:8px;font-size:16px}.ficha h3{font-size:25px}.pasar{padding:0 12px 12px}}
+
+@media (min-width:760px){
+ .yo .interior{padding:40px 60px 0}
+ .casa{padding:34px 60px 28px;margin-bottom:34px}.casa h2{font-size:62px}.sello{--g:52px}#sala-hyperion .sello{--g:70px}#sala-banco .sello{--g:44px}.casa p{font-size:19px}
+ .yo .figura{width:100%;margin:0 0 -30px 6%}
+ .obra{padding:0 60px 14px}.obra .figura{width:auto;height:auto;max-width:100%;max-height:72vh;border-radius:14px}
+ .ficha p{font-size:20px}.pasar{padding:14px 48px 40px}
+ #camion{grid-template-columns:auto 1fr;gap:44px;align-items:center}#camion .figura{border-radius:30px}
+}
+@media (min-width:1000px){
+ .yo,.yo .interior{min-height:max(640px,100svh)}
+ .yo .interior{padding:34px 60px}
+ .quien{font-size:clamp(20px,1.500vw,27px)}
+ .menu{gap:34px;font-size:18px}
+ .nombre{margin:19vh 0 0 -.05em;position:relative;z-index:2;font-size:min(9.300vw,20vh)}
+ .quien{position:relative;z-index:2;margin-top:4vh;max-width:15em}
+ .quien a{display:block;width:max-content;margin-top:6px}
+ .yo .figura{position:absolute;margin:0;width:auto;height:min(76vh,47vw);right:0;bottom:-7vh;transform:translateX(29%)}
+}
+
+/* Acordeón ligado al scroll (lo activa sitio.js). Arriba la empresa y sus proyectos, en medio la captura completa, abajo de qué trata */
+.acordeon .salas{height:calc(100vh + var(--largo)*100vh)}
+.acordeon .escena{position:sticky;top:0;height:100vh;overflow:hidden;overflow:clip} /* clip: un enlace directo no puede deslizarla por dentro */
+.acordeon .sala{position:absolute;inset:0;height:100vh;min-height:0;will-change:transform;overflow:hidden;overflow:clip;--x:calc(var(--lomo) + 22px);--banda:clamp(92px,13vh,140px);--y:calc(var(--banda) + 20px);--pie:clamp(106px,14.500vh,150px)}
+.acordeon .interior{position:relative;width:calc(100% - 5*var(--lomo));height:100%;min-height:0}
+.acordeon .yo .interior{padding-left:var(--x)}
+.acordeon .lomo{position:absolute;z-index:5;left:0;top:0;bottom:0;width:var(--lomo);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:28px 0;font-weight:700;text-decoration:none;color:var(--ct,inherit);background:var(--cf,var(--f))}
+.acordeon .marca{display:block;width:var(--g);height:calc(var(--g)*var(--r))}
+.acordeon .marca,.acordeon .sala .marca .sello{--g:30px}.acordeon #sala-hyperion .marca,.acordeon #sala-hyperion .marca .sello{--g:38px}.acordeon #sala-banco .marca,.acordeon #sala-banco .marca .sello{--g:26px}
+.acordeon .marca .sello{transform-origin:0 0;transform:translateX(var(--g)) rotate(90deg)}
+.acordeon .lomo b{writing-mode:vertical-rl;font-size:25px;letter-spacing:-.02em;line-height:1}
+.acordeon .lomo span{font-size:20px;line-height:1}
+.acordeon .lomo:focus-visible{outline-offset:-6px}
+.acordeon .abierta>.lomo{visibility:hidden}
+.acordeon .casa{position:absolute;z-index:3;left:0;right:0;top:0;height:var(--banda);margin:0;padding:0 30px 0 var(--x);display:flex;flex-direction:column;justify-content:center}
+.acordeon .casa h2{font-size:min(50px,6.200vh)}.acordeon .casa .sello{--g:min(42px,5vh)}.acordeon #sala-hyperion .casa .sello{--g:min(50px,5.700vh)}.acordeon #sala-banco .casa .sello{--g:min(34px,4vh)}
+.acordeon .casa p{font-size:16px;margin-top:.7vh}.acordeon .casa a{padding:2px 0;margin-left:8px}
+.acordeon .indice{position:absolute;z-index:4;right:30px;top:0;height:calc(var(--banda)*.66);color:var(--ct,inherit);display:flex;align-items:center;gap:clamp(14px,1.500vw,28px)}
+.acordeon .indice a{padding:9px 0;font-size:clamp(15px,1.200vw,20px);font-weight:650;letter-spacing:-.01em;white-space:nowrap;text-decoration:none;border-bottom:3px solid transparent;opacity:.78}
+.acordeon .indice [aria-current]{opacity:1;border-color:var(--ca,currentColor)}
+.acordeon .indice a:only-child{display:none}
+.acordeon .pista{display:contents}.acordeon .pasar{display:none}
+.acordeon .obra{position:absolute;inset:0;padding:var(--y) 30px 0 var(--x);display:flex;flex-direction:column;align-items:flex-start;background-color:transparent;color:inherit;visibility:hidden;opacity:0;transition:opacity .16s,visibility 0s .16s}
+.acordeon .obra.ve{visibility:visible;opacity:1;transition:opacity .34s var(--sale)}
+.acordeon .obra .figura{flex:none;width:auto;height:auto;max-width:100%;max-height:calc(100vh - var(--y) - var(--pie));border-radius:12px;box-shadow:0 0 0 1px #8883,0 18px 44px #0004}
+.acordeon .ficha{display:grid;grid-template-columns:auto minmax(0,37em) auto;gap:0 clamp(24px,3vw,56px);align-items:center;margin-top:20px}
+.acordeon .quees{margin:0}.acordeon .ficha h3{font-size:clamp(23px,1.900vw,32px);white-space:nowrap}
+.acordeon .ficha p{margin:0;font-size:clamp(16px,1.200vw,20px);line-height:1.35}.acordeon .ficha>a{margin:0;white-space:nowrap}
+/* El teléfono va completo, con su texto al lado; G'sprout deja lugar a los querubines */
+.acordeon #camion{flex-direction:row;align-items:center;gap:56px;padding-bottom:34px}.acordeon #camion .figura{max-height:calc(100vh - var(--y) - 34px);border-radius:34px}
+.acordeon :is(#camion,#gsprout) .ficha{display:block;margin:0}.acordeon :is(#camion,#gsprout) .ficha p{margin:16px 0 8px}
+.acordeon #camion h3{font-size:44px}.acordeon #camion .ficha p{font-size:22px;max-width:19em}
+.acordeon #gsprout{flex-direction:row-reverse;justify-content:space-between;gap:30px;background-position:left bottom}.acordeon #gsprout .figura{max-width:calc(100% - clamp(236px,21vw,350px) - 30px)}.acordeon #gsprout .ficha{flex:1;min-width:0}
+@media (hover:hover){.acordeon .indice a:hover{opacity:1}}
+@media (max-height:700px){.acordeon .indice{height:calc(var(--banda)*.56)}}
+@media (max-width:1320px){:root{--lomo:44px}.acordeon .lomo b{font-size:22px}}
+
+/* Resto de la página */
+.tramo{padding:84px 20px}
+.tramo h2{font-size:clamp(36px,5vw,72px);max-width:17em}
+.tramo .intro{max-width:36em;margin-top:18px;font-size:19px}
+.lista{margin-top:38px}
+.fila{display:grid;gap:2px 28px;padding:18px 20px;margin:0 -20px;text-decoration:none;transition:background-color .2s,color .2s}
+.fila{grid-template-columns:1fr auto;align-items:baseline}.fila span:not(:last-child){grid-column:1/3}.fila span:last-child{grid-area:1/2}
+.fila h3{font-size:31px}
+@media (max-width:759px){.fila{padding-block:12px}.fila h3{font-size:25px}.fila span:nth-of-type(n+2){display:none}}
+.fila span{font-size:17px}
+@media (hover:hover){.fila:hover{background:var(--f);color:var(--t)}}
+.fila:focus-visible{background:var(--f);color:var(--t);outline-offset:-5px}
+.puestos{margin-top:48px}
+.puesto{display:grid;gap:6px 40px}.puesto+.puesto{margin-top:42px}
+.puesto h3{font-size:29px}.puesto .en{font-size:20px;font-weight:650;margin-top:4px}
+.puesto a{display:inline-block;margin-right:22px;padding:10px 0;font-weight:700}.puesto{scroll-margin-top:110px}
+.puesto time{font-weight:650}
+.puesto>p{max-width:38em}
+.ia{background:var(--carmin);color:#fff;overflow:hidden}
+.ia .pasos{display:grid;gap:26px;margin-top:40px}.ia h3{font-size:24px;margin-bottom:6px}.ia .pasos p{max-width:32em}
+.ia .saluda{width:min(70%,300px);margin:48px auto -84px}
+.logros{background:var(--negro);color:#fff}
+.logros li a+a{margin-left:24px}
+.premios{display:grid;gap:34px 50px;margin-top:44px}
+.premios b{display:block;font-size:clamp(40px,4.200vw,62px);line-height:1;letter-spacing:-.03em;margin-bottom:10px;color:#ffd310}
+.premios a{display:inline-block;padding:10px 0;font-weight:700}
+.premios h3{font-size:22px;letter-spacing:-.01em;margin-bottom:6px}
+.saber{display:grid;gap:34px 50px;margin-top:64px}.saber h3{font-size:24px;margin-bottom:8px}.saber p+p{margin-top:8px}
+
+.contacto{position:relative;background:var(--cielo);color:#0d1b30;overflow:hidden}
+.contacto img{width:100%;height:auto}
+.contacto .texto{padding:64px 20px 40px}
+.contacto h2{font-size:clamp(48px,7vw,112px);font-stretch:112%;font-weight:750;letter-spacing:-.04em;line-height:.9}
+.contacto p{margin-top:18px;font-size:20px;max-width:22em}
+.contacto .correo{display:inline-block;margin-top:16px;padding:8px 0;font-weight:700;font-size:clamp(20px,2.1vw,30px);overflow-wrap:anywhere}
+.contacto .otros{display:flex;gap:24px;margin-top:14px;font-weight:650}.contacto .otros a{padding:8px 0}
+.pie{padding:26px 20px;font-size:16px;display:flex;flex-wrap:wrap;gap:8px 30px}
+.pie p:last-child{margin-left:auto}
+@media (min-width:760px){
+ .tramo{padding:120px 60px}
+ .fila{grid-template-columns:1.1fr 1.5fr 1.35fr .6fr;padding:15px 20px}.fila span:not(:last-child),.fila span:last-child{grid-area:auto}
+ .saber{grid-template-columns:repeat(3,1fr)}.premios{grid-template-columns:1fr 1fr}
+ .pie{padding-inline:60px}
+}
+@media (min-width:1000px){
+ .puesto{grid-template-columns:200px 1fr 1.35fr;align-items:baseline}
+ .ia{display:grid;grid-template-columns:1fr minmax(0,440px);gap:0 90px;padding-bottom:0}.ia .texto{padding-bottom:120px}
+ .ia .saluda{width:100%;margin:0;align-self:end}
+ .contacto img{min-height:100svh;max-height:1100px;object-fit:cover;object-position:0 45%}
+ .contacto .texto{position:absolute;z-index:1;left:57%;top:0;right:40px;padding:9vh 0 0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
