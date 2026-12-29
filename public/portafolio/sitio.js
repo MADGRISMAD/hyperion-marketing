@@ -99,3 +99,24 @@ escena.addEventListener('focusin', e => {
 ajustar();
 const inicial = busca(location.hash);
 if (inicial > 0 && cabe.matches) requestAnimationFrame(() => { escena.scrollLeft = 0; irA(inicial, 'instant'); });
+
+// Galería: al bajar, una cinta avanza y la otra regresa. En cuanto alguien la toca, se queda bajo su control.
+const cintas = [...document.querySelectorAll('.cinta')];
+const mueve = matchMedia('(min-width:760px) and (prefers-reduced-motion:no-preference)');
+function deslizar() {
+  if (!mueve.matches) return;
+  cintas.forEach((c, i) => {
+    if (c.libre) return;
+    const r = c.getBoundingClientRect(), p = Math.min(1, Math.max(0, (innerHeight * .9 - r.top) / (innerHeight * .9 + r.height * .5)));
+    if (r.bottom > -200 && r.top < innerHeight + 200) c.scrollLeft = (c.scrollWidth - c.clientWidth) * (i % 2 ? 1 - p : p);
+  });
+}
+cintas.forEach(c => {
+  const soltar = () => { c.libre = true; };
+  c.addEventListener('touchstart', soltar, { passive: true });
+  c.addEventListener('focusin', soltar);
+  c.addEventListener('wheel', e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) soltar(); }, { passive: true });
+});
+addEventListener('scroll', () => requestAnimationFrame(deslizar), { passive: true });
+addEventListener('resize', deslizar);
+deslizar();
