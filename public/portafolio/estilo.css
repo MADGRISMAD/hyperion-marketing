@@ -71,7 +71,7 @@ ul{list-style:none;padding:0}
 .acordeon .salas{height:calc(100vh + var(--largo)*100vh)}
 .acordeon .escena{position:sticky;top:0;height:100vh;overflow:hidden;overflow:clip} /* clip: un enlace directo no puede deslizarla por dentro */
 .acordeon .sala{position:absolute;inset:0;height:100vh;min-height:0;will-change:transform;overflow:hidden;overflow:clip;--x:calc(var(--lomo) + 22px);--banda:clamp(92px,13vh,140px);--y:calc(var(--banda) + 20px);--pie:clamp(106px,14.500vh,150px)}
-.acordeon .interior{position:relative;width:calc(100% - 5*var(--lomo));height:100%;min-height:0}
+.acordeon .interior{position:relative;width:calc(100% - var(--cerradas)*var(--lomo));height:100%;min-height:0}
 .acordeon .yo .interior{padding-left:var(--x)}
 .acordeon .lomo{position:absolute;z-index:5;left:0;top:0;bottom:0;width:var(--lomo);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:28px 0;font-weight:700;text-decoration:none;color:var(--ct,inherit);background:var(--cf,var(--f))}
 .acordeon .marca{display:block;width:var(--g);height:calc(var(--g)*var(--r))}
@@ -103,6 +103,23 @@ ul{list-style:none;padding:0}
 @media (hover:hover){.acordeon .indice a:hover{opacity:1}}
 @media (max-height:700px){.acordeon .indice{height:calc(var(--banda)*.56)}}
 @media (max-width:1320px){:root{--lomo:44px}.acordeon .lomo b{font-size:22px}}
+
+/* BekaertDeslee: paneles de datos en el lugar de la captura. Miden todo con su propio ancho (cqw) */
+.panel{container-type:inline-size;overflow:hidden;background:#fff;color:#062b47}
+.panel :is(ul,dl){margin:0;padding:0}.panel b,.panel dd{display:block;margin:0;font-weight:650;letter-spacing:-.03em;line-height:1.05}
+#panel-soporte{background:#003e6b;color:#fff}
+.mapa{position:relative;aspect-ratio:760/700}.mapa img{width:147.370%;max-width:none;height:100%}.mapa span{position:absolute;transform:translate(-50%,-50%);font-weight:650;font-size:15px;line-height:1.1;color:#062b47;background:#fff;border-radius:99px;padding:3px 9px;white-space:nowrap}
+#panel-soporte dl{position:relative;background:#003e6b;display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:12px;padding:4px 18px 22px}#panel-soporte dl>div{display:flex;flex-direction:column-reverse;justify-content:flex-end}#panel-soporte dd{font-size:29px}#panel-soporte dt{font-size:14px;line-height:1.2;margin-top:4px;max-width:8em}
+#panel-redes>img{width:100%;border-radius:0}#panel-redes ul{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:20px 18px 22px}#panel-redes li{font-size:15px;line-height:1.3}#panel-redes b{font-size:20px;margin-bottom:3px}
+#panel-cuentas{padding:22px 18px}#panel-cuentas p{font-size:22px;font-weight:650;letter-spacing:-.02em;line-height:1.15}#panel-cuentas ul{display:grid;grid-template-columns:1fr 1fr;gap:22px 16px;margin-top:20px}#panel-cuentas li{font-size:15px;line-height:1.3}#panel-cuentas svg{display:block;width:44px;color:#003e6b;margin:0 0 10px -3px}#panel-cuentas b{font-size:20px;margin-bottom:3px}
+@media (min-width:760px){
+ .obra .panel{width:min(100%,115.200vh);aspect-ratio:1.6;max-height:none}
+ #panel-soporte{display:grid;grid-template-columns:67.857% 1fr}.mapa{aspect-ratio:auto;height:62.500cqw}.mapa span{font-size:max(12px,1.500cqw);padding:.35em .8em}
+ #panel-soporte dl{background:none;grid-template-columns:1fr;align-content:center;gap:3.600cqw;padding:0 3cqw 0 1cqw}#panel-soporte dd{font-size:6.800cqw}#panel-soporte dt{font-size:max(13px,1.750cqw);max-width:none}
+ #panel-redes{display:grid;grid-template-columns:58% 1fr}#panel-redes>img{height:62.500cqw;object-fit:cover;object-position:88% 50%}#panel-redes ul{grid-template-columns:1fr;align-content:center;gap:4cqw;padding:0 3cqw 0 5cqw}#panel-redes li{font-size:max(13px,1.750cqw)}#panel-redes b{font-size:3.400cqw;margin-bottom:.5cqw}
+ #panel-cuentas{padding:6cqw;display:flex;flex-direction:column;justify-content:center;gap:8cqw}#panel-cuentas p{font-size:5.600cqw;max-width:11em;line-height:1.02;letter-spacing:-.035em}#panel-cuentas ul{grid-template-columns:repeat(4,1fr);gap:3cqw;margin:0}#panel-cuentas li{font-size:max(13px,1.700cqw)}#panel-cuentas li{position:relative}#panel-cuentas li+li:before{content:'';position:absolute;top:5cqw;right:calc(100% + 1.500cqw);width:9.500cqw;border-top:.35cqw solid #9fc0d6}#panel-cuentas svg{width:10cqw;margin-bottom:2.400cqw}#panel-cuentas b{font-size:2.800cqw;margin-bottom:.6cqw}
+}
+.acordeon .obra .panel{width:min(100%,calc((100vh - var(--y) - var(--pie))*1.6))}
 
 /* Resto de la página: claro y tranquilo. Las salas gritan; aquí se lee */
 .resto,.pie{--suave:#4b5b74;--nube:#edf4fb;color:#0d1b30}
